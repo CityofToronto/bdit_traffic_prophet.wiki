@@ -3,8 +3,11 @@ All the executable codes are in `KCOUNT/codes` (not sure why, maybe this is an o
 
 - `KCOUNT/codes/main_combined_2.m` - function `main_combined_2`, which sequentially calls PRTCS, KCOUNT, and LocalSVR.  Will also call Emission if the user requires vehicle speeds.
 - `PRTCS/codes/`:
-  - `DoM_STTC.m`: 
-  - `main_DoM_new_2012.m`: main script for PRTCS.  Calls `STTC_estimate3` to determine day-to-month conversion factor and AADT for permanent count stations.  Calls `
+  - `data_prep_kridging.m`: reformats data prepared by `data_prepar_locals` for kridging.
+  - `data_prepar_locals.m`: prepares AADT and other predictors for writing.
+  - `DoMPTC.m`: supposedly different than `DoMSTTC.m` and only used for validating permanent count stations.  I'm not convinced.
+  - `DoMSTTC.m`: uses `nearestneighbour` to find, MADT, AADT and other quantities of the nearest permanent count station for a given short term one.
+  - `main_DoM_new_2012.m`: main script for PRTCS.  Calls `STTC_estimate3` to determine day-to-month (DoM) conversion factor and AADT for permanent count stations.  Calls `PTCWEEK` and `PTCYEAR` to estimate growth rates.  Estimates AADT for short term stations using `DoMSTTC`, while validating results using `DoMPTC` and `validation`.  Postprocesses estimated AADTs (lines 197-266; not sure how it works yet).  Finally, writes data out in preparation for KCOUNT's regression kridging using `data_prepar_locals` and either `short_krig` or `data_prep_kridging` (depending on whether intermediate data is already stored).
   - `nearestneighbour.m`: for each point in `P`, determine closest point in `X`
  using [Delauney triangulation](https://en.wikipedia.org/wiki/Delaunay_triangulation).
   - `PTCWEEK.m`: uses a linear best fit to determine the weekly rate of growth in traffic counts.
@@ -13,5 +16,6 @@ All the executable codes are in `KCOUNT/codes` (not sure why, maybe this is an o
  sites.  Then take the monthly average and estimate the day-to-month (DoM)
  conversion factor.  Returns `DoM`, a matrix `M` of dates and corresponding
  counts, link IDs and AADT for all permanent count stations.
+  - `short_krig.m`: short version of `data_prep_kridging` when intermediate results already exist.
 - `KCOUNT/codes/`:
 - `LocalSVR/codes/`:
