@@ -1,22 +1,35 @@
 All the executable codes are in `KCOUNT/codes` (not sure why, maybe this is an oversight). When `Estimate AADTs` is pushed 
  in App2.mlapp, main_combined_2.m is called.
 
+### Main Script
 - `KCOUNT/codes/main_combined_2.m` - function `main_combined_2`, which sequentially calls PRTCS, KCOUNT, and LocalSVR.  Will also call Emission if the user requires vehicle speeds.
-- `PRTCS/codes/`:
-  - `data_prep_kridging.m`: reformats data prepared by `data_prepar_locals` for kridging.
-  - `data_prepar_locals.m`: prepares AADT and other predictors for writing.
-  - `DoMPTC.m`: supposedly different than `DoMSTTC.m` and only used for validating permanent count stations.  I'm not convinced.
-  - `DoMSTTC.m`: uses `nearestneighbour` to find, MADT, AADT and other quantities of the nearest permanent count station for a given short term one.
-  - `main_DoM_new_2012.m`: main script for PRTCS.  Calls `STTC_estimate3` to determine day-to-month (DoM) conversion factor and AADT for permanent count stations.  Calls `PTCWEEK` and `PTCYEAR` to estimate growth rates.  Estimates AADT for short term stations using `DoMSTTC`, while validating results using `DoMPTC` and `validation`.  Postprocesses estimated AADTs (lines 197-266; not sure how it works yet).  Finally, writes data out in preparation for KCOUNT's regression kridging using `data_prepar_locals` and either `short_krig` or `data_prep_kridging` (depending on whether intermediate data is already stored).
-  - `nearestneighbour.m`: for each point in `P`, determine closest point in `X`
+
+### `PRTCS/codes/`
+- `data_prep_kridging.m`: reformats data prepared by `data_prepar_locals` for kridging.
+- `data_prepar_locals.m`: prepares AADT and other predictors for writing.
+- `DoMPTC.m`: supposedly different than `DoMSTTC.m` and only used for validating permanent count stations.  I'm not convinced.
+- `DoMSTTC.m`: uses `nearestneighbour` to find, MADT, AADT and other quantities of the nearest permanent count station for a given short term one.
+- `main_DoM_new_2012.m`: main script for PRTCS.  Calls `STTC_estimate3` to determine day-to-month (DoM) conversion factor and AADT for permanent count stations.  Calls `PTCWEEK` and `PTCYEAR` to estimate growth rates.  Estimates AADT for short term stations using `DoMSTTC`, while validating results using `DoMPTC` and `validation`.  Postprocesses estimated AADTs (lines 197-266; not sure how it works yet).  Finally, writes data out in preparation for KCOUNT's regression kridging using `data_prepar_locals` and either `short_krig` or `data_prep_kridging` (depending on whether intermediate data is already stored).
+- `nearestneighbour.m`: for each point in `P`, determine closest point in `X`
  using [Delauney triangulation](https://en.wikipedia.org/wiki/Delaunay_triangulation).
-  - `PTCWEEK.m`: uses a linear best fit to determine the weekly rate of growth in traffic counts.
-  - `PTCYEAR.m`: for multi-year counts, estimates the rate of growth in traffic counts under the assumption of an exponential growth rate (see [World Bank methodology](https://datahelpdesk.worldbank.org/knowledgebase/articles/906531-methodologies)).
-  - `STTC_estimate3.m`: read daily traffic counts from permanent traffic count
+- `PTCWEEK.m`: uses a linear best fit to determine the weekly rate of growth in traffic counts.
+- `PTCYEAR.m`: for multi-year counts, estimates the rate of growth in traffic counts under the assumption of an exponential growth rate (see [World Bank methodology](https://datahelpdesk.worldbank.org/knowledgebase/articles/906531-methodologies)).
+- `STTC_estimate3.m`: read daily traffic counts from permanent traffic count
  sites.  Then take the monthly average and estimate the day-to-month (DoM)
  conversion factor.  Returns `DoM`, a matrix `M` of dates and corresponding
  counts, link IDs and AADT for all permanent count stations.
-  - `short_krig.m`: short version of `data_prep_kridging` when intermediate results already exist.
-- `KCOUNT/codes/`:
-  - 
-- `LocalSVR/codes/`:
+- `short_krig.m`: short version of `data_prep_kridging` when intermediate results already exist.
+
+#### Outputs
+
+- `output_PRTCS<YEAR><POS_OR_NEG>`:
+  - `all_AADT_<YEAR>.txt`: station ID, AADT (permanent and temporary stations **may have the same ID**)
+  - `file_3<YEAR>.fig`: correlation between predicted and observed permanent count AADT
+  - `Growth_rate_<YEAR>.fig`: growth rates of permanent count stations
+  - `Perm_AADT_<YEAR>.txt`: station ID, AADT of permanent stations
+  - `Temp_AADT_<YEAR>.txt`: station ID, minimum AADT, minimum day-to-year coefficient D_ij, year from TTC, calibration factor, growth rate, upstream permanent site ID, upstream permanent site AADT of temporary stations
+  - `Temp_Dij_<YEAR>.txt`: growth rates of temporary stations
+
+### `KCOUNT/codes/`
+
+### `LocalSVR/codes/`
