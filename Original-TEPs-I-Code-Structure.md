@@ -21,14 +21,21 @@ All the executable codes are in `KCOUNT/codes` (not sure why, maybe this is an o
 - `short_krig.m`: short version of `data_prep_kridging` when intermediate results already exist.
 
 #### Outputs
-
 - `output_PRTCS<YEAR><POS_OR_NEG>`:
-  - `all_AADT_<YEAR>.txt`: station ID, AADT (permanent and temporary stations **may have the same ID**)
+  - `all_AADT_<YEAR>.txt`: station ID, AADT (station ID is centreline ID)
   - `file_3<YEAR>.fig`: correlation between predicted and observed permanent count AADT
   - `Growth_rate_<YEAR>.fig`: growth rates of permanent count stations
   - `Perm_AADT_<YEAR>.txt`: station ID, AADT of permanent stations
-  - `Temp_AADT_<YEAR>.txt`: station ID, minimum AADT, minimum day-to-year coefficient D_ij, year from TTC, calibration factor, growth rate, upstream permanent site ID, upstream permanent site AADT of temporary stations
-  - `Temp_Dij_<YEAR>.txt`: growth rates of temporary stations
+  - `Temp_AADT_<YEAR>.txt`: station ID, best fit (minimum MSE) AADT, best fit day-to-year coefficient D_ij, year from TTC, calibration factor, growth rate, upstream permanent site ID, upstream permanent site AADT of temporary stations.  This may actually have **all** the station IDs, not just temporary ones.
+  - `Temp_Dij_<YEAR>.txt`: station ID and day-to-year coefficients D_ij of temporary stations
+  - `validation_<YEAR>.txt`: real and best fit AADTs of permanent count stations
+
+- `output_for_local<YEAR><POS_OR_NEG>`:
+  - `AADT_Landuse_pop_lane_speed3_<YEAR>.csv`: temporary station ID and associated land use data (AADT, population within 300 m buffer, lane number, speed limit, employment land use, commercial land use).
+
+- `output_for_kridging<YEAR><POS_OR_NEG>`:
+  - `resmat<YEAR>.txt`: 
+  - `ids_pred_<YEAR>.txt`: centreline IDs for "all possible locations of monitoring stations", whatever that means.
 
 ### `KCOUNT/codes/`
 
