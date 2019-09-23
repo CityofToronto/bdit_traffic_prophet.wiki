@@ -40,7 +40,8 @@ All the executable codes are in `KCOUNT/codes` (not sure why, maybe this is an o
 
 ### `KCOUNT/codes/`
 
-- `main_2_2012_min.m`: main script for `KCOUNT`.  Uses `preProcDist_new` to determine IDs
+- `categorieskr_general.m`: performs an OLS [using `fitlm`](https://www.mathworks.com/help/stats/fitlm.html) on independent (non-spatial) variables.  Currently fed speed limit, population, lane number, commercial, employment, government, industry, residential, distance in km (not sure what this is) by `main_2_2012_min`.
+- `main_2_2012_min.m`: main script for `KCOUNT`.  Uses `preProcDist_new` to determine distance between "observed" IDs (those with AADTs) and "prediction" IDs (these are saved to disk).  Determines maximum and minimum counts for each road type (not sure how this works).  Performs OLS on data from `KCOUNT/RMsma_2km_neg/data_for_fit<YEAR>.txt` (road segments with AADT) and `KCOUNT/RMsma_2km_neg/data_for_pred<YEAR>.txt` (without) using `categorieskr_general.m`.  Uses residuals from that fit to estimate `gamma` 
 - `preProcDist_new.m`: reads "pred" and "obs" road IDs (copied from `output_for_kridging`) in, then loops through all "obs" IDs to determine network distances between them and all "pred" values (with zero-distance links removed, since those are repeats).
 - `preProcDist_sub.m`: subloop of `preProcDist_new.m`.  For the centreline segment of a given station with AADTs, finds all rows whose starting point (first column in `KCOUNT/RMsma_2km_neg/distance_short<YEAR>.csv`, respectively)  is the segment and ending point (second column) is one of the stations we'd like to predict.
 
