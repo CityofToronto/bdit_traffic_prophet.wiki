@@ -56,9 +56,9 @@ All the executable codes are in `KCOUNT/codes` (not sure why, maybe this is an o
   - `beta`: kridging fit coefficients.
   - `Kcounts_<KRIDGING_METHOD>_observed<YEAR>.txt`: kridging outputs for roads that also have observed AADTs.
   - `Kcounts_<KRIDGING_METHOD>_predicted<YEAR>.txt`: kridging outputs for all roads, regardless of whether they have observed AADTs.
-  - `weights.mat`: kridging weights (`Cdp' * Cdd`).
-  - `Xdummy.mat`: independent variables for roads that have observed AADTs.
-  - `Xpdummy.mat`: independent variables for all roads.
-  - `Y.mat`: dependent variables for roads that have observed AADTs.
+  - `weights`: kridging weights (`Cdp' * Cdd`).
+  - `Xdummy`: independent variables for roads that have observed AADTs.
+  - `Xpdummy`: independent variables for all roads.
+  - `Y`: dependent variables for roads that have observed AADTs.
 
 ### `LocalSVR/codes/`
