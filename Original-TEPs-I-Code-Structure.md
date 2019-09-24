@@ -41,8 +41,23 @@ All the executable codes are in `KCOUNT/codes` (not sure why, maybe this is an o
 ### `KCOUNT/codes/`
 
 - `categorieskr_general.m`: performs an OLS [using `fitlm`](https://www.mathworks.com/help/stats/fitlm.html) on independent (non-spatial) variables.  Currently fed speed limit, population, lane number, commercial, employment, government, industry, residential, distance in km (not sure what this is) by `main_2_2012_min`.
-- `main_2_2012_min.m`: main script for `KCOUNT`.  Uses `preProcDist_new` to determine distance between "observed" IDs (those with AADTs) and "prediction" IDs (these are saved to disk).  Determines maximum and minimum counts for each road type (not sure how this works).  Performs OLS on data from `KCOUNT/RMsma_2km_neg/data_for_fit<YEAR>.txt` (road segments with AADT) and `KCOUNT/RMsma_2km_neg/data_for_pred<YEAR>.txt` (without) using `categorieskr_general.m`.  Uses residuals from that fit to estimate `gamma` 
-- `preProcDist_new.m`: reads "pred" and "obs" road IDs (copied from `output_for_kridging`) in, then loops through all "obs" IDs to determine network distances between them and all "pred" values (with zero-distance links removed, since those are repeats).
-- `preProcDist_sub.m`: subloop of `preProcDist_new.m`.  For the centreline segment of a given station with AADTs, finds all rows whose starting point (first column in `KCOUNT/RMsma_2km_neg/distance_short<YEAR>.csv`, respectively)  is the segment and ending point (second column) is one of the stations we'd like to predict.
+- `CressieHawks.m`: Cressie-Hawkins estimator for variance matrix.
+- `iter_for_bins.m`: one loop of an iterative process to determine optimal variogram coefficients.  Uses `variogramfit2` to fit the variogram, and `variogram` to determine values.
+- `main_2_2012_min.m`: main script for `KCOUNT`.  Uses `preProcDist_new` to determine distance between "observed" IDs (those with AADTs) and "prediction" IDs (these are saved to disk).  Determines maximum and minimum counts for each road type (not sure how this works).  Performs OLS on data from `KCOUNT/RMsma_2km_<POS/NEG>/data_for_fit<YEAR>.txt` (road segments with AADT) and `KCOUNT/RMsma_2km_<POS/NEG>/data_for_pred<YEAR>.txt` (without) using `categorieskr_general.m`.  Uses residuals from that fit to get estimators for [Feasible Generalized Least Squares](https://en.wikipedia.org/wiki/Generalized_least_squares#Feasible_generalized_least_squares) (see also [this](https://rstudio-pubs-static.s3.amazonaws.com/187387_3ca34c107405427db0e0f01252b3fbdb.html)).  Uses FGLS estimators in an iterative variogram determination scheme (each loop runs `iter_for_bins.m`), then passes optimal values to a final 
+- `preProcDist_new.m`: reads "pred" and "obs" road IDs (copied from `output_for_kridging`) in, then loops through all "obs" IDs to determine network distances between them and all "pred" values (with zero-distance links removed, since those are repeats).  Saves these as `distdatak3<YEAR>.mat` `distdatap3<YEAR>.mat` binaries in `KCOUNT/RMsma_2km_<POS/NEG>`.
+- `preProcDist_sub.m`: subloop of `preProcDist_new.m`.  For the centreline segment of a given station with AADTs, finds all rows whose starting point (first column in `KCOUNT/RMsma_2km_<POS/NEG>/distance_short<YEAR>.csv`, respectively)  is the segment and ending point (second column) is one of the stations we'd like to predict.
+- `variogram.m`: returns variogram for various model types.
+- `variogramfit2.m`: fit a theoretical variogram to an experimental one.  From [Wolfgang Schwanghart](https://github.com/wschwanghart/variogramfit) (BSD3).
+
+#### Outputs
+
+- `outputs<POS_OR_NEG><YEAR>`:
+  - `beta`: kridging fit coefficients.
+  - `Kcounts_<KRIDGING_METHOD>_observed<YEAR>.txt`: kridging outputs for roads that also have observed AADTs.
+  - `Kcounts_<KRIDGING_METHOD>_predicted<YEAR>.txt`: kridging outputs for all roads, regardless of whether they have observed AADTs.
+  - `weights.mat`: kridging weights (`Cdp' * Cdd`).
+  - `Xdummy.mat`: independent variables for roads that have observed AADTs.
+  - `Xpdummy.mat`: independent variables for all roads.
+  - `Y.mat`: dependent variables for roads that have observed AADTs.
 
 ### `LocalSVR/codes/`
