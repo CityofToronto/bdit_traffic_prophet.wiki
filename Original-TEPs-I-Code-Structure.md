@@ -62,3 +62,5 @@ All the executable codes are in `KCOUNT/codes` (not sure why, maybe this is an o
   - `Y`: dependent variables for roads that have observed AADTs.
 
 ### `LocalSVR/codes/`
+- `build_infile_SVR.m`: control script that generates `local_SVR_2011.R`.  Copies and renames relevant raw data files (`main_inputs_<POS_OR_NEG>\data_300m_pred_2011.csv`, `Major_roads_count_length_<POS_OR_NEG>\Major_AADT_roadlength.xlsx`) for ingestion into `local_SVR_2011.R`.
+- 
