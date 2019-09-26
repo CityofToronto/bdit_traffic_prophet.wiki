@@ -66,3 +66,7 @@ All the executable codes are in `KCOUNT/codes` (not sure why, maybe this is an o
 - `csvwrite_with_headers.m`: dumps CSV files and includes column labels.
 - `data_make_local.m`: reads in `Major_roads_count_length_<POS_OR_NEG>\input_grid_aadt.csv`, `input_localrd_aadt.csv`, `AADT_Landuse_pop_lane_speed3_<YEAR>.csv`
 - `local_SVR_<YEAR>.R`: auto-generated from `local_SVR_2011.R.bak` to read in files prepared by `build_infile_SVR.m`.  First performs a [Box-Cox](https://www.rdocumentation.org/packages/EnvStats/versions/2.3.1/topics/boxcox) transformation to normalize data, then performs an [SVM regression](https://www.rdocumentation.org/packages/e1071/versions/1.7-2/topics/svm) on the fit data.  Fit residuals are then calculated, and predictions made for `pred` data.  Two SVRs are performed - a naive one and one with manually-tuned hyperparameters.
+
+#### Outputs
+
+- `outputs_<YEAR>_<POS_OR_NEG>/mydata_<YEAR>`: centreline ID and AADT estiamte
