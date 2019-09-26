@@ -69,4 +69,8 @@ All the executable codes are in `KCOUNT/codes` (not sure why, maybe this is an o
 
 #### Outputs
 
-- `outputs_<YEAR>_<POS_OR_NEG>/mydata_<YEAR>`: centreline ID and AADT estiamte
+- `outputs_<YEAR>_<POS_OR_NEG>/mydata_<YEAR>`: centreline ID and AADT estimate
+
+### Emission/codes
+
+- `pos_neg_sum.m`: attempts to find `KCOUNT/outputs<POS_OR_NEG><YEAR>/Kcounts_spherical_predicted<YEAR>.txt` and `LocalSVR/outputs_<YEAR>_<POS_OR_NEG>\mydata_<YEAR>.txt`, and raises an error if both directions are not found for each.
