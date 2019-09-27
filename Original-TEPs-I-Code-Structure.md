@@ -83,4 +83,4 @@ All the executable codes are in `KCOUNT/codes` (not sure why, maybe this is an o
 - `Emission/inputs/id_rem_for_neg_loc.csv`: local road (LSVR) centreline IDs where negative directions don't exist in `direction3.csv`, and so should be dropped.
 - `Emission/inputs/Total_aadt.csv`: centreline ID and total AADT from both major and local roads.
 - `Emission/outputs/aadts_two_directions.csv`: centreline ID and AADT in either direction from both major and local roads.
-- `aadt_output_files/final_aadt_2011.csv`: centreline ID, AADT and (non-symmetric) AADT confidence interval in either direction from both major and local roads, ordered by ID, then direction.
+- `aadt_output_files/final_aadt_<YEAR>.csv`: centreline ID, AADT and (non-symmetric) AADT confidence interval in either direction from both major and local roads, ordered by ID, then direction.
