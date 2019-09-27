@@ -73,4 +73,14 @@ All the executable codes are in `KCOUNT/codes` (not sure why, maybe this is an o
 
 ### Emission/codes
 
-- `pos_neg_sum.m`: attempts to find `KCOUNT/outputs<POS_OR_NEG><YEAR>/Kcounts_spherical_predicted<YEAR>.txt` and `LocalSVR/outputs_<YEAR>_<POS_OR_NEG>\mydata_<YEAR>.txt`, and raises an error if both directions are not found for each.
+- `pos_neg_sum.m`: attempts to find `KCOUNT/outputs<POS_OR_NEG><YEAR>/Kcounts_spherical_predicted<YEAR>.txt` and `LocalSVR/outputs_<YEAR>_<POS_OR_NEG>\mydata_<YEAR>.txt`, and raises an error if both directions are not found for each.  Also reads in centreline directions from `Emission/inputs/direction3.csv`.  Then, loops through values (KCOUNT output first, then LSVR), and stores AADT values for each centreline link in both directions, as well as the "total AADT", the sum from both directions.  In cases where only one direction exists in `direction3.csv`, store a NaN in place of an estimate for the other direction.  Finally, combine local and major outputs, and write all non-nan values out to files.  Does some other stuff to prepare for velocity estimation, but this is currently beyond the scope of our work.
+- `LocalSVR/codes/replace_obs_local.m`: replace LocalSVR values with corresponding ones from `PRTCS\output_for_local<YEAR><POS_OR_NEG>\AADT_Landuse_pop_lane_speed3_<YEAR>.csv`.
+
+#### Outputs
+- `Emission/inputs/id_rem_for_pos.csv`: Major road (KCOUNT) centreline IDs where positive directions don't exist in `direction3.csv`, and so should be dropped.
+- `Emission/inputs/id_rem_for_neg.csv`: Major road (KCOUNT) centreline IDs where negative directions don't exist in `direction3.csv`, and so should be dropped.
+- `Emission/inputs/id_rem_for_pos_loc.csv`: local road (LSVR) centreline IDs where positive directions don't exist in `direction3.csv`, and so should be dropped.
+- `Emission/inputs/id_rem_for_neg_loc.csv`: local road (LSVR) centreline IDs where negative directions don't exist in `direction3.csv`, and so should be dropped.
+- `Emission/inputs/Total_aadt.csv`: centreline ID and total AADT from both major and local roads.
+- `Emission/outputs/aadts_two_directions.csv`: centreline ID and AADT in either direction from both major and local roads.
+- `aadt_output_files/final_aadt_2011.csv`: centreline ID, AADT and (non-symmetric) AADT confidence interval in either direction from both major and local roads, ordered by ID, then direction.
