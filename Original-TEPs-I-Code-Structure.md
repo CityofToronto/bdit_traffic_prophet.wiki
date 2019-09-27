@@ -54,7 +54,7 @@ All the executable codes are in `KCOUNT/codes` (not sure why, maybe this is an o
 
 - `outputs<POS_OR_NEG><YEAR>`:
   - `beta`: kridging fit coefficients.
-  - `Kcounts_<KRIDGING_METHOD>_observed<YEAR>.txt`: kridging outputs for roads that also have observed AADTs.
+  - `Kcounts_<KRIDGING_METHOD>_simulated<YEAR>.txt`: kridging outputs for roads that also have observed AADTs.
   - `Kcounts_<KRIDGING_METHOD>_predicted<YEAR>.txt`: kridging outputs for all roads, regardless of whether they have observed AADTs.
   - `weights`: kridging weights (`Cdp' * Cdd`).
   - `Xdummy`: independent variables for roads that have observed AADTs.
