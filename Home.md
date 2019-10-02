@@ -2,4 +2,4 @@ Welcome to the bdit_teps wiki! This wiki houses technical documentation in progr
 
 [Literature Notes](lit_notes)
 
-[Original TEPS-I Code Structure](Original-TEPs-I-Code-Structure)
+[Original TEPs-I Code Structure](Original-TEPs-I-Code-Structure)
