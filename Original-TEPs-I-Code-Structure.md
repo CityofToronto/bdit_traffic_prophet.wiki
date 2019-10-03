@@ -9,8 +9,9 @@ All the executable codes are in `KCOUNT/codes` (not sure why, maybe this is an o
 ### `PRTCS/codes/`
 - `data_prep_kridging.m`: reformats data prepared by `data_prepar_locals` for kridging.
 - `data_prepar_locals.m`: prepares AADT and other predictors for writing.
-- `DoMPTC.m`: supposedly different than `DoMSTTC.m` and only used for validating permanent count stations.  I'm not convinced.
-- `DoMSTTC.m`: uses `nearestneighbour` to find, MADT, AADT and other quantities of the nearest permanent count station for a given short term one.
+- `DoMPTC.m`: 
+- `DoMSTTC.m`: for a given short term count station, find the five nearest permanent count stations (Euclidean distance) using `nearestneighbour.m`.  For each permanent station, get day-to-month conversion coefficients and calculate day-to-year conversion coefficients from the same day of week (if possible) and closest year as the short term data.  If the closest year is not the same year, inflate any relevant stats using growth rates calculated in `PTCYEAR.m`.  Finally, estimate MADT and AADT for short-term station using inflated conversion coefficients.
+uses `nearestneighbour` to find, MADT, AADT and other quantities of the nearest permanent count station for a given short term one.
 - `main_DoM_new_2012.m`: main script for PRTCS.  Calls `STTC_estimate3` to get 15-minute count data, and determine day-to-month (DoM) conversion factor and AADT for permanent count stations.  Calls `PTCYEAR` (which calls `PTCWEEK` if there's less than a year of data) to estimate growth rates.  Estimates AADT for short term stations using `DoMSTTC`, while validating results using `DoMPTC` and `validation`.  Postprocesses estimated AADTs (lines 197-266; not sure how it works yet).  Finally, writes data out in preparation for KCOUNT's regression kridging using `data_prepar_locals` and either `short_krig` or `data_prep_kridging` (depending on whether intermediate data is already stored).
 - `nearestneighbour.m`: for each point in `P`, determine closest point in `X`
  using [Delauney triangulation](https://en.wikipedia.org/wiki/Delaunay_triangulation).
