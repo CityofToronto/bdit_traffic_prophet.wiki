@@ -24,8 +24,6 @@ All the executable codes are in `KCOUNT/codes` (not sure why, maybe this is an o
 #### Outputs
 - `output_PRTCS<YEAR><POS_OR_NEG>`:
   - `all_AADT_<YEAR>.txt`: station ID, AADT (station ID is centreline ID)
-  - `file_3<YEAR>.fig`: correlation between predicted and observed permanent count AADT
-  - `Growth_rate_<YEAR>.fig`: growth rates of permanent count stations
   - `Perm_AADT_<YEAR>.txt`: station ID, AADT of permanent stations
   - `Temp_AADT_<YEAR>.txt`: station ID, best fit (minimum MSE) AADT, best fit day-to-year coefficient D_ij, year from TTC, calibration factor, growth rate, upstream permanent site ID, upstream permanent site AADT of temporary stations.  This may actually have **all** the station IDs, not just temporary ones.
   - `Temp_Dij_<YEAR>.txt`: station ID and day-to-year coefficients D_ij of temporary stations
