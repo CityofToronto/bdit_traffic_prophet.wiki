@@ -33,7 +33,7 @@ All the executable codes are in `KCOUNT/codes` (not sure why, maybe this is an o
   - `AADT_Landuse_pop_lane_speed3_<YEAR>.csv`: temporary station ID and associated land use data (AADT, population within 300 m buffer, lane number, speed limit, employment land use, commercial land use).
 
 - `output_for_kridging<YEAR><POS_OR_NEG>`:
-  - `resmat<YEAR>.txt`: 
+  - `resmat<YEAR>.txt`: uncertain - looks like raw associations between `shortest_path.zip` files and AADT, landuse, etc. files.
   - `ids_pred_<YEAR>.txt`: centreline IDs for "all possible locations of monitoring stations", whatever that means.
   - `ids_obs_<YEAR>.txt`: centreline IDs for the subset of `ids_pred_<YEAR>.txt` with AADT estimates.
 
