@@ -2,4 +2,4 @@ Welcome to the bdit_teps wiki! This wiki houses technical documentation in progr
 
 [Original TEPs-I Code Structure](Original-TEPs-I-Code-Structure)
 
-[Known issues with TEPs-I](Known-Original-TEPs-I-Issues)
+[Possible Issues with TEPs-I](Known-Original-TEPs-I-Issues)
