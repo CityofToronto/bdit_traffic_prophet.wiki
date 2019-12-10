@@ -10,3 +10,6 @@
 
 #### `main_DoM_new_2012.m`:
 - 72: `GR2=[GR2;1+GR1]` doesn't account for the fact that `GR1` is the exponential growth rate (the `r` in `exp(rk)`), not a multiplicative factor (the `r` in `(1 + r)^k`).  In practice it doesn't seriously matter since the Taylor expansion of either is the same to 1st order, but it's still sloppy.
+
+#### `data_prepar_locals.m`:
+- 24-26: `Landuse_pop_lane_speed.xlsx`'s AADT column is not empty - it's usually zeros but sometimes it contains values from an unknown origin.  This loop only replaces values that exist in `all_AADT_{YEAR}.txt`; if they don't exist, whatever's in `Landuse_pop_lane_speed.xlsx` is used instead.  Thankfully this is almost always zeros, but this loop doesn't guarantee that it's always zero when not in `all_AADT_{YEAR}.txt`.
