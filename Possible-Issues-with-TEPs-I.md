@@ -13,3 +13,6 @@
 
 #### `data_prepar_locals.m`:
 - 24-26: `Landuse_pop_lane_speed.xlsx`'s AADT column is not empty - it's usually zeros but sometimes it contains values from an unknown origin.  This loop only replaces values that exist in `all_AADT_{YEAR}.txt`; if they don't exist, whatever's in `Landuse_pop_lane_speed.xlsx` is used instead.  Thankfully this is almost always zeros, but this loop doesn't guarantee that it's always zero when not in `all_AADT_{YEAR}.txt`.
+
+#### `data_prep_kriging.m`:
+- 73-82, 89-98: these lines assume `ref_id_start_point` is a unique identifier for each centreline ID, but in the `shortest_path.zip` the reference IDs double back to 1 around file 13000 of 19000, leading to repeats for about 30% of all `ref_id`s.  This could lead to significant data shortages or errors in `preProcDist_new.m`, though I have yet to quantify the severity of the error.
