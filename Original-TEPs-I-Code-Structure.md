@@ -34,9 +34,11 @@ All the executable codes are in `KCOUNT/codes` (not sure why, maybe this is an o
   - `AADT_Landuse_pop_lane_speed3_<YEAR>.csv`: temporary station ID and associated land use data (AADT, population within 300 m buffer, lane number, speed limit, employment land use, commercial land use).
 
 - `output_for_kridging<YEAR><POS_OR_NEG>`:
-  - `resmat<YEAR>.txt`: uncertain - looks like raw associations between `shortest_path.zip` files and AADT, landuse, etc. files.
-  - `ids_pred_<YEAR>.txt`: centreline IDs for "all possible locations of monitoring stations", whatever that means.
-  - `ids_obs_<YEAR>.txt`: centreline IDs for the subset of `ids_pred_<YEAR>.txt` with AADT estimates.
+  - `data_for_fit<YEAR>.txt`: land use data for all unique destination centrelines from `resmat<YEAR>.txt`.
+  - `data_for_pred<YEAR>.txt`: land use data for all unique destination centrelines from `resmat<YEAR>.txt` that also have known AADTs > 2000 counts/year.
+  - `resmat<YEAR>.txt`: centreline-to-centreline network distances, and destination centreline land use, population, speed limit, etc. properties, for all centreline IDs included in `shortest_path.zip`.  These are around 90% major/minor arterials or collectors.
+  - `ids_pred_<YEAR>.txt`: centreline IDs from `data_for_pred<YEAR>.txt`.
+  - `ids_obs_<YEAR>.txt`: centreline IDs from `data_for_fit<YEAR>.txt`.
 
 ### `KCOUNT/codes/`
 - `BCtrans.m`: performs exponentiation of V by lam, unless lam = 0 in which case take the natural log.
@@ -44,7 +46,7 @@ All the executable codes are in `KCOUNT/codes` (not sure why, maybe this is an o
 - `CressieHawks.m`: Cressie-Hawkins estimator for variance matrix.
 - `iter_for_bins.m`: one loop of an iterative process to determine optimal variogram coefficients.  Uses `CressieHawks` for initial values, `variogramfit2` to fit the variogram, and `variogram` to determine values.
 - `invBCtrans.m`: performs inverse exponentiation of V by lam, unless lam = 0 in which case take the exponential.  Inverse of `BCtrans.m`.
-- `main_2_2012_min.m`: main script for `KCOUNT`.  Uses `preProcDist_new` to determine distance between "observed" IDs (those with AADTs) and "prediction" IDs (these are saved to disk).  Determines maximum and minimum counts for each road type (not sure how this works).  Performs OLS on data from `KCOUNT/RMsma_2km_<POS/NEG>/data_for_fit<YEAR>.txt` (road segments with AADT > 2000) and `KCOUNT/RMsma_2km_<POS/NEG>/data_for_pred<YEAR>.txt` (without) using `categorieskr_general.m`.  Uses residuals from that fit to get estimators for [Feasible Generalized Least Squares](https://en.wikipedia.org/wiki/Generalized_least_squares#Feasible_generalized_least_squares) (see also [this](https://rstudio-pubs-static.s3.amazonaws.com/187387_3ca34c107405427db0e0f01252b3fbdb.html)).  Uses FGLS estimators in an iterative variogram determination scheme (each loop runs `iter_for_bins.m`), then passes optimal values to a final 
+- `main_2_2012_min.m`: main script for `KCOUNT`.  Uses `preProcDist_new` to determine distance between "observed" IDs (those with AADTs) and "prediction" IDs (these are saved to disk).  Determines maximum and minimum counts for each road type (not sure how this works).  Performs OLS on data from `KCOUNT/RMsma_2km_<POS/NEG>/data_for_fit<YEAR>.txt` (road segments with AADT > 2000) and `KCOUNT/RMsma_2km_<POS/NEG>/data_for_pred<YEAR>.txt` (all (valid) road segments) using `categorieskr_general.m`.  Uses residuals from that fit to get estimators for [Feasible Generalized Least Squares](https://en.wikipedia.org/wiki/Generalized_least_squares#Feasible_generalized_least_squares) (see also [this](https://rstudio-pubs-static.s3.amazonaws.com/187387_3ca34c107405427db0e0f01252b3fbdb.html)).  Uses FGLS estimators in an iterative variogram determination scheme (each loop runs `iter_for_bins.m`), then passes optimal values to a final 
 - `preProcDist_new.m`: reads "pred" and "obs" road IDs (copied from `output_for_kridging`) in, then loops through all "obs" IDs to determine network distances between them and all "pred" values (with zero-distance links removed, since those are repeats).  Saves these as `distdatak3<YEAR>.mat` `distdatap3<YEAR>.mat` binaries in `KCOUNT/RMsma_2km_<POS/NEG>`.
 - `preProcDist_sub.m`: subloop of `preProcDist_new.m`.  For the centreline segment of a given station with AADTs, finds all rows whose starting point (first column in `KCOUNT/RMsma_2km_<POS/NEG>/distance_short<YEAR>.csv`, respectively)  is the segment and ending point (second column) is one of the stations we'd like to predict.
 - `variogram.m`: returns variogram for various model types.
