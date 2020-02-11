@@ -86,3 +86,4 @@ All the executable codes are in `KCOUNT/codes` (not sure why, maybe this is an o
 - `Emission/inputs/Total_aadt.csv`: centreline ID and total AADT from both major and local roads.
 - `Emission/outputs/aadts_two_directions.csv`: centreline ID and AADT in either direction from both major and local roads.
 - `aadt_output_files/final_aadt_<YEAR>.csv`: centreline ID, AADT and (non-symmetric) AADT confidence interval in either direction from both major and local roads, ordered by ID, then direction.
+- `input_for_toronto_sim4_<POS_OR_NEG>.csv`: centreline ID, road classification (ID and string label) and AADT for vehicle speeds estimator.
