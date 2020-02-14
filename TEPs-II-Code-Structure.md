@@ -44,15 +44,11 @@ Calls `toronto_sim_EED` to generate `Emission\inputs\input_for_AAN2{YEAR}{POS_OR
 7. Call `ANN_VehSpeed_alone`, which writes `Emission\outputs\Avg_speed_{POS_OR_NEG}_}{YEAR}.csv`.
 
 ### `make_data_for_ANN_Veh_alone.m`
-
-
-`Emission\inputs\AM_AADT_{YEAR}.csv` (after `ANN_HTC` writes to it).  Writes `Emission\inputs\input_for_ANN1.csv`, `Emission\inputs\input_for_AAN2{YEAR}{POS_OR_NEG}.csv`, `Emission\inputs\input_for_AAN2{YEAR}{POS_OR_NEG}.csv`.  Calls `make_data_for_ANN_Veh_alone`, `ANN_HTC`, `ANN_VehSpeed_alone`.
-
-### `make_data_for_ANN_Veh_alone`
 1. Reads `Emission\inputs\emme_200new.csv`, extracting land use data.
 2. Read speed patterns from AM, midday, PM and evening (`Emission\inputs\AM.csv`, `Emission\inputs\mid.csv`, `Emission\inputs\pm.csv` and `Emission\inputs\EVE.csv`).
 
-- `make_data_for_ANN_Veh_alone.m` - reads `Emission\inputs\emme_200new.csv`, `Emission\inputs\AM.csv`, `Emission\inputs\EVE.csv`, `Emission\inputs\mid.csv`, `Emission\inputs\pm.csv`.  Writes `Emission\outputs\input_new2.csv`, `Emission\outputs\output_new2.csv`.
+
+`Emission\inputs\AM_AADT_{YEAR}.csv` (after `ANN_HTC` writes to it).  Writes `Emission\inputs\input_for_ANN1.csv`, `Emission\inputs\input_for_AAN2{YEAR}{POS_OR_NEG}.csv`, `Emission\inputs\input_for_AAN2{YEAR}{POS_OR_NEG}.csv`.  Calls `make_data_for_ANN_Veh_alone`, `ANN_HTC`, `ANN_VehSpeed_alone`.
 
 
 ### `classification_road.m`
