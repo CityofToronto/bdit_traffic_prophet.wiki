@@ -36,7 +36,14 @@ Calls `toronto_sim_EED` to generate `Emission\inputs\input_for_AAN2{YEAR}{POS_OR
 
 ### `toronto_sim.m`
 1. Read `Emission\inputs\input_for_toronto_sim4_{POS_OR_NEG}_{YEAR}.csv`.  Columns are centreline ID, length (m), number of lanes, road classification, AADT and speed limit.  Match these with VDF ID codes.
-2. Read `Emission\inputs\predictors_200m.csv`.  Columns are ID, 
+2. Read `Emission\inputs\predictors_200m.csv`.  Columns are ID, population, residential, commercial, employment, government, industrial.
+3. Write centreline ID, AADT, length (km), number of lanes, VDF, residential, population, industrial, government, commercial, employment, a column of 1s to `Emission\inputs\input_for_ANN1.csv`.
+4. 
+
+`Emission\inputs\AM_AADT_{YEAR}.csv` (after `ANN_HTC` writes to it).  Writes `Emission\inputs\input_for_ANN1.csv`, `Emission\inputs\input_for_AAN2{YEAR}{POS_OR_NEG}.csv`, `Emission\inputs\input_for_AAN2{YEAR}{POS_OR_NEG}.csv`.  Calls `make_data_for_ANN_Veh_alone`, `ANN_HTC`, `ANN_VehSpeed_alone`.
+
+### `make_data_for_ANN_Veh_alone`
+
 
 ### `classification_road.m`
 Reads `Senario_input4.csv` to determine road classification (expressway, major arterial, minor arterial, etc.).
@@ -57,9 +64,6 @@ TEPs-II therefore requires the following file structure as input (if the ANN has
     - `mid.csv`
     - `pm.csv`
 
-
-
-- `toronto_sim_EED.m` - always accessed with `re_ana = 0`, meaning no re-analysis.  Reads `Emission\inputs\input_for_toronto_sim4_{POS_OR_NEG}_{YEAR}.csv`, `Emission\inputs\predictors_200m.csv`, `Emission\inputs\AM_AADT_{YEAR}.csv` (after `ANN_HTC` writes to it).  Writes `Emission\inputs\input_for_ANN1.csv`, `Emission\inputs\input_for_AAN2{YEAR}{POS_OR_NEG}.csv`, `Emission\inputs\input_for_AAN2{YEAR}{POS_OR_NEG}.csv`.  Calls `make_data_for_ANN_Veh_alone`, `ANN_HTC`, `ANN_VehSpeed_alone`.
 - `make_data_for_ANN_Veh_alone.m` - reads `Emission\inputs\emme_200new.csv`, `Emission\inputs\AM.csv`, `Emission\inputs\EVE.csv`, `Emission\inputs\mid.csv`, `Emission\inputs\pm.csv`.  Writes `Emission\outputs\input_new2.csv`, `Emission\outputs\output_new2.csv`.
 - `ANN_HTC.m` - always called with `iregen = 0`.  Reads `Emission\inputs\input_new_AM.csv`, `Emission\inputs\output_new_AM.csv`. 
  Writes to `Emission\inputs\input_for_ANN1.csv`, Writes `Emission\inputs\AM_AADT_{YEAR}.csv`
