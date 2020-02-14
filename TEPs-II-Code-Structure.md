@@ -46,6 +46,10 @@ Calls `toronto_sim_EED` to generate `Emission\inputs\input_for_AAN2{YEAR}{POS_OR
 ### `make_data_for_ANN_Veh_alone.m`
 1. Reads `Emission\inputs\emme_200new.csv`, extracting land use data.
 2. Read speed patterns from AM, midday, PM and evening (`Emission\inputs\AM.csv`, `Emission\inputs\mid.csv`, `Emission\inputs\pm.csv` and `Emission\inputs\EVE.csv`).
+3. Extract `LENGTH`, (number of) `LANES`, `VDF`, `AM_VOL` and `ROADTYP` columns from `AM.csv`.  Extract `pop`, `ind`, `gov`, `com`, `emp` from `emme_200new.csv`.  Combine these to make `Emission\outputs\input_new2.csv`.
+4. Determine the ratio of AM speed to speed throughout the day from the EMME model.  Write ratio and average daily speed to `Emission\outputs\output_new2.csv`.
+
+### `ANN_HTC.m`
 
 
 `Emission\inputs\AM_AADT_{YEAR}.csv` (after `ANN_HTC` writes to it).  Writes `Emission\inputs\input_for_ANN1.csv`, `Emission\inputs\input_for_AAN2{YEAR}{POS_OR_NEG}.csv`, `Emission\inputs\input_for_AAN2{YEAR}{POS_OR_NEG}.csv`.  Calls `make_data_for_ANN_Veh_alone`, `ANN_HTC`, `ANN_VehSpeed_alone`.
