@@ -8,20 +8,43 @@ All the executable codes are in `codes` folder. When `Calculate Emission` is pus
 - `CL`, `CM`, ..., `EL`, `EM`, ... - vehicle mix box
 - `temp1`, `temp2`, etc. - load emissions factors from heavy commercial truck (= temp1), light commercial truck (temp2), etc.
 
-- `TAF2F.m` - reads `Emission\inputs\input_for_AAN2{YEAR}{POS_OR_NEG}.csv` (after it's made by `toronto_sim_EED`), `Emission\ouputs\Avg_speed_{_OR_}_{YEAR}.csv` (after it's made by `ANN_VehSpeed_alone`).  Writes `outputs\emission_{POS_OR_NEG}_{YEAR}{CHEM}_ANN.csv`.  Calls `classification_road`, `createFit`, `remove_senario_cases`, `senario_sites`, `senario_sites_keys`.
-- `classification_road.m` - reads `Senario_input4.csv`.
-- `createFit.m` - doesn't interact with csvs.
-- `remove_senario_cases.m` - doesn't interact with csvs.  Calls `toronto_sim_EED`.
-- `senario_sites.m` - reads `Senario_input.csv`.  Calls `toronto_sim_EED`.
-- `senario_sites_keys.m`  - reads `Senario_input4.csv`.  Calls `toronto_sim_EED`.
-- `toronto_sim_EED.m` - always accessed with `re_ana = 0`, meaning no re-analysis.  Reads `Emission\inputs\input_for_toronto_sim4_{POS_OR_NEG}_{YEAR}.csv`, `Emission\inputs\predictors_200m.csv`, `Emission\inputs\AM_AADT_{YEAR}.csv` (after `ANN_HTC` writes to it).  Writes `Emission\inputs\input_for_ANN1.csv`, `Emission\inputs\input_for_AAN2{YEAR}{POS_OR_NEG}.csv`, `Emission\inputs\input_for_AAN2{YEAR}{POS_OR_NEG}.csv`.  Calls `make_data_for_ANN_Veh_alone`, `ANN_HTC`, `ANN_VehSpeed_alone`.
-- `make_data_for_ANN_Veh_alone.m` - reads `Emission\inputs\emme_200new.csv`, `Emission\inputs\AM.csv`, `Emission\inputs\EVE.csv`, `Emission\inputs\mid.csv`, `Emission\inputs\pm.csv`.  Writes `Emission\outputs\input_new2.csv`, `Emission\outputs\output_new2.csv`.
-- `ANN_HTC.m` - always called with `iregen = 0`.  Reads `Emission\inputs\input_new_AM.csv`, `Emission\inputs\output_new_AM.csv`. 
- Writes to `Emission\inputs\input_for_ANN1.csv`, Writes `Emission\inputs\AM_AADT_{YEAR}.csv`
-- `ANN_VehSpeed_alone.m` - always called with `iregen = 0`.  reads `Emission\outputs\input_new2.csv`, `Emission\outputs\output_new2.csv`, and `Emission\inputs\input_for_AAN2{YEAR}{POS_OR_NEG}.csv`.  Writes to `Emission\outputs\Avg_speed_{POS_OR_NEG}_}{YEAR}.csv`.
+### `TAF2F.m`
+1. Combines vehicle mix information into a matrix `weights_rd_car`.
+2. Read in `06-25GHGEF_new2.mat` and other files from the root directory, populating emissions factor data.  Uses `lsqcurvefit` or `createFit` to generate functions of emissions vs. speed.
+3. Handle counterfactuals using `toronto_sim_EED`:
+    1. If `sen` (road name edit field) is non-zero and `key1`, etc. are zero, run `senario_sites`
+    2. If `sen` is zero but `key1`, etc. are non-zero, run `senario_sites_keys`.
+    3. Otherwise run `remove_senario_cases`.
+4. Read `Emission\inputs\input_for_AAN2{YEAR}{POS_OR_NEG}.csv` (made by `toronto_sim_EED`).
+5. Determine road types and vehicle class ratios (like ratio between cars and trucks) for centreline IDs from `input_for_AAN2{YEAR}{POS_OR_NEG}.csv` using `classification_road`.  This is where `weights_rd_car` gets used.
+6. Read `Emission\ouputs\Avg_speed_{POS_OR_NEG}_{YEAR}.csv` (made by `ANN_VehSpeed_alone`).
+7. In a loop with the average speed (not sure what the second column of `Avg_speed_{POS_OR_NEG}_{YEAR}.csv` is), determine the emissions from each gas using the fitted functions from before.
+8. Use the other columns in `input_for_AAN2{YEAR}{POS_OR_NEG}.csv`, along with the vehicle class ratios, to determine emissions from each type of vehicle for each road and direction.
+9. Save to `Emission\outputs\emission_{POS_OR_NEG}_{YEAR}_{POLLUTION}_{SENARIO}_ANN.csv`.
 
-TEPs-II therefore requires the following file structure as input:
+### `createFit.m`
+Uses `perpareCurveData` to preprocess x and y before fitting using `fit`.
 
+### `senario_sites.m`
+Reads `Senario_input.csv`, a list of road IDs and their corresponding names.  Determines which IDs correspond to what's written in `sen`.  Calls `toronto_sim_EED`.
+
+### `senario_sites_keys.m`
+Reads `Senario_input4.csv`, a list of road IDs and their corresponding classes.  Determines which IDs correspond to the checked road types `key1`, `key2`, etc.  Calls `toronto_sim_EED`.
+
+### `remove_senario_cases.m`
+Calls `toronto_sim_EED` to generate `Emission\inputs\input_for_AAN2{YEAR}{POS_OR_NEG}.csv`.  Returns empty string for scenario name, and no IDs for scenario sites where `reduced` scales the emission (`TAF2F.m` lines 361 and 427-428).
+
+### `toronto_sim.m`
+1. Read `Emission\inputs\input_for_toronto_sim4_{POS_OR_NEG}_{YEAR}.csv`.  Columns are centreline ID, length (m), number of lanes, road classification, AADT and speed limit.  Match these with VDF ID codes.
+2. Read `Emission\inputs\predictors_200m.csv`.  Columns are ID, 
+
+### `classification_road.m`
+Reads `Senario_input4.csv` to determine road classification (expressway, major arterial, minor arterial, etc.).
+
+TEPs-II therefore requires the following file structure as input (if the ANN has already been run):
+
+- `06-25PMNOxEF_new2.mat`
+- `06-25GHGEF_new2.mat`
 - `Senario_input.csv`
 - `Senario_input4.csv`
 - `Emission/`
@@ -33,3 +56,11 @@ TEPs-II therefore requires the following file structure as input:
     - `EVE.csv`
     - `mid.csv`
     - `pm.csv`
+
+
+
+- `toronto_sim_EED.m` - always accessed with `re_ana = 0`, meaning no re-analysis.  Reads `Emission\inputs\input_for_toronto_sim4_{POS_OR_NEG}_{YEAR}.csv`, `Emission\inputs\predictors_200m.csv`, `Emission\inputs\AM_AADT_{YEAR}.csv` (after `ANN_HTC` writes to it).  Writes `Emission\inputs\input_for_ANN1.csv`, `Emission\inputs\input_for_AAN2{YEAR}{POS_OR_NEG}.csv`, `Emission\inputs\input_for_AAN2{YEAR}{POS_OR_NEG}.csv`.  Calls `make_data_for_ANN_Veh_alone`, `ANN_HTC`, `ANN_VehSpeed_alone`.
+- `make_data_for_ANN_Veh_alone.m` - reads `Emission\inputs\emme_200new.csv`, `Emission\inputs\AM.csv`, `Emission\inputs\EVE.csv`, `Emission\inputs\mid.csv`, `Emission\inputs\pm.csv`.  Writes `Emission\outputs\input_new2.csv`, `Emission\outputs\output_new2.csv`.
+- `ANN_HTC.m` - always called with `iregen = 0`.  Reads `Emission\inputs\input_new_AM.csv`, `Emission\inputs\output_new_AM.csv`. 
+ Writes to `Emission\inputs\input_for_ANN1.csv`, Writes `Emission\inputs\AM_AADT_{YEAR}.csv`
+- `ANN_VehSpeed_alone.m` - always called with `iregen = 0`.  reads `Emission\outputs\input_new2.csv`, `Emission\outputs\output_new2.csv`, and `Emission\inputs\input_for_AAN2{YEAR}{POS_OR_NEG}.csv`.  Writes to `Emission\outputs\Avg_speed_{POS_OR_NEG}_}{YEAR}.csv`.
