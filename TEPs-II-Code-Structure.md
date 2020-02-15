@@ -53,12 +53,12 @@ Calls `toronto_sim_EED` to generate `Emission\inputs\input_for_AAN2{YEAR}{POS_OR
 ### `ANN_HTC.m`
 1. Read `Emission\inputs\input_new_AM.csv`, `Emission\inputs\output_new_AM.csv`.  Combine them together and perform standardization (mean subtraction and normalization) by stdev.  This is not used if we don't retrain, but the reading in of data happens regardless.
 2. If retraining:
-  1. Using columns in `input_new_AM.csv` as features, `output_new_AM.csv` as targets, perform a train test split and prepare data for ingestion.
-  2. Train the ANN.  Save results as `Emission\inputs\gregnet1`.
-  3. Read in `Emission\inputs\input_for_ANN1.csv`, standardize it, and predict AM AADTs.  Write them to `Emission\inputs\AM_AADT_{YEAR}.csv`.
+    1. Using columns in `input_new_AM.csv` as features, `output_new_AM.csv` as targets, perform a train test split and prepare data for ingestion.
+    2. Train the ANN.  Save results as `Emission\inputs\gregnet1`.
+    3. Read in `Emission\inputs\input_for_ANN1.csv`, standardize it, and predict AM AADTs.  Write them to `Emission\inputs\AM_AADT_{YEAR}.csv`.
 3. If not retraining:
-  1. Read in `Emission\inputs\input_for_ANN1.csv`.
-  2. Load `Emission\inputs\gregnet1`, and use it to predict AM AADTs from the input data.  Write them to `Emission\inputs\AM_AADT_{YEAR}.csv`.
+    1. Read in `Emission\inputs\input_for_ANN1.csv`.
+    2. Load `Emission\inputs\gregnet1`, and use it to predict AM AADTs from the input data.  Write them to `Emission\inputs\AM_AADT_{YEAR}.csv`.
 
 ### `ANN_VehSpeed_alone.m`
 1. Read in `Emission\outputs\input_new2.csv` and `Emission\outputs\output_new2.csv`.  Like for the AM AADT data, combine the two sets and standardize.  These are not used (but still read in) if we're only predicting.
