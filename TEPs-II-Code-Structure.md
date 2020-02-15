@@ -17,7 +17,7 @@ All the executable codes are in `codes` folder. When `Calculate Emission` is pus
     3. Otherwise run `remove_senario_cases`.
 4. Read `Emission\inputs\input_for_AAN2{YEAR}{POS_OR_NEG}.csv` (made by `toronto_sim_EED`).
 5. Determine road types and vehicle class ratios (like ratio between cars and trucks) for centreline IDs from `input_for_AAN2{YEAR}{POS_OR_NEG}.csv` using `classification_road`.  This is where `weights_rd_car` gets used.
-6. Read `Emission\ouputs\Avg_speed_{POS_OR_NEG}_{YEAR}.csv` (made by `ANN_VehSpeed_alone`).
+6. Read `Emission\outputs\Avg_speed_{POS_OR_NEG}_{YEAR}.csv` (made by `ANN_VehSpeed_alone`).
 7. In a loop with the average speed (not sure what the second column of `Avg_speed_{POS_OR_NEG}_{YEAR}.csv` is), determine the emissions from each gas using the fitted functions from before.
 8. Use the other columns in `input_for_AAN2{YEAR}{POS_OR_NEG}.csv`, along with the vehicle class ratios, to determine emissions from each type of vehicle for each road and direction.
 9. Save to `Emission\outputs\emission_{POS_OR_NEG}_{YEAR}_{POLLUTION}_{SENARIO}_ANN.csv`.
@@ -36,12 +36,13 @@ Calls `toronto_sim_EED` to generate `Emission\inputs\input_for_AAN2{YEAR}{POS_OR
 
 ### `toronto_sim_EED.m`
 1. Read `Emission\inputs\input_for_toronto_sim4_{POS_OR_NEG}_{YEAR}.csv`.  Columns are centreline ID, length (m), number of lanes, road classification, AADT and speed limit.  Match these with VDF ID codes.
-2. Read `Emission\inputs\predictors_200m.csv`.  Columns are ID, population, residential, commercial, employment, government, industrial.
-3. Write centreline ID, AADT, length (km), number of lanes, VDF, residential, population, industrial, government, commercial, employment, a column of 1s to `Emission\inputs\input_for_ANN1.csv`.
-4. Call `make_data_for_ANN_Veh_alone`.
-5. Call `ANN_HTC`, which writes `Emission\inputs\AM_AADT_{YEAR}.csv`.
-6. Read `Emission\inputs\AM_AADT_{YEAR}.csv` (produced by `ANN_HTC`), and extract AM_AADT.  Write centreline ID, AADT, number of lanes, road VDF, AM_AADT, road type number, residential, population, industrial , government, commercial, employment, speed limit, length (m) to `Emission\inputs\input_for_AAN2{YEAR}{POS_OR_NEG}.csv`.
-7. Call `ANN_VehSpeed_alone`, which writes `Emission\outputs\Avg_speed_{POS_OR_NEG}_}{YEAR}.csv`.
+2. For scenario site IDs specified, change their AADTs by `reduced`, the user-defined %change in AADT.
+3. Read `Emission\inputs\predictors_200m.csv`.  Columns are ID, population, residential, commercial, employment, government, industrial.
+4. Write centreline ID, AADT, length (km), number of lanes, VDF, residential, population, industrial, government, commercial, employment, a column of 1s to `Emission\inputs\input_for_ANN1.csv`.
+5. Call `make_data_for_ANN_Veh_alone`.
+6. Call `ANN_HTC`, which writes `Emission\inputs\AM_AADT_{YEAR}.csv`.
+7. Read `Emission\inputs\AM_AADT_{YEAR}.csv` (produced by `ANN_HTC`), and extract AM_AADT.  Write centreline ID, AADT, number of lanes, road VDF, AM_AADT, road type number, residential, population, industrial , government, commercial, employment, speed limit, length (m) to `Emission\inputs\input_for_AAN2{YEAR}{POS_OR_NEG}.csv`.
+8. Call `ANN_VehSpeed_alone`, which writes `Emission\outputs\Avg_speed_{POS_OR_NEG}_}{YEAR}.csv`.
 
 ### `make_data_for_ANN_Veh_alone.m`
 1. Read `Emission\inputs\emme_200new.csv`, extracting land use data.
@@ -50,7 +51,7 @@ Calls `toronto_sim_EED` to generate `Emission\inputs\input_for_AAN2{YEAR}{POS_OR
 4. Determine the ratio of AM speed to speed throughout the day from the EMME model.  Write ratio and average daily speed to `Emission\outputs\output_new2.csv`.
 
 ### `ANN_HTC.m`
-1. Read `Emission\inputs\input_new_AM.csv`, `Emission\inputs\output_new_AM.csv`.  Combine them together and perform standardization (mean subtraction and normalization) by stdev.  Set `lambda = 0.5`.
+1. Read `Emission\inputs\input_new_AM.csv`, `Emission\inputs\output_new_AM.csv`.  Combine them together and perform standardization (mean subtraction and normalization) by stdev.  This is not used if we don't retrain, but the reading in of data happens regardless.
 2. If retraining:
   1. Using columns in `input_new_AM.csv` as features, `output_new_AM.csv` as targets, perform a train test split and prepare data for ingestion.
   2. Train the ANN.  Save results as `Emission\inputs\gregnet1`.
@@ -60,12 +61,19 @@ Calls `toronto_sim_EED` to generate `Emission\inputs\input_for_AAN2{YEAR}{POS_OR
   2. Load `Emission\inputs\gregnet1`, and use it to predict AM AADTs from the input data.  Write them to `Emission\inputs\AM_AADT_{YEAR}.csv`.
 
 ### `ANN_VehSpeed_alone.m`
-1. Read in `Emission\outputs\input_new2.csv`
+1. Read in `Emission\outputs\input_new2.csv` and `Emission\outputs\output_new2.csv`.  Like for the AM AADT data, combine the two sets and standardize.  These are not used (but still read in) if we're only predicting.
+2. If retraining:
+  1. Using columns in `input_new2.csv` as features, `output_new2.csv` as targets, perform a train test split and prepare data for ingestion.
+  2. Train the ANN.  Save results as `Emission\inputs\gregnet2b`.
+  3. Read in `Emission\inputs\input_for_AAN2{YEAR}{POS_OR_NEG}.csv`, standardize it, and predict daily average speeds.  Write them to `Emission\outputs\Avg_speed_{POS_OR_NEG}_{YEAR}.csv`.
+3. If not retraining:
+  1. Read in `Emission\inputs\input_for_AAN2{YEAR}{POS_OR_NEG}.csv`.
+  2. Call `loading.m` to load `Emission\inputs\gregnet2b`, and use it to predict AM AADTs from the input data.  Write them to `Emission\outputs\Avg_speed_{POS_OR_NEG}_{YEAR}.csv`.  Columns are centreline ID and average daily speed.
 
-Writes to `Emission\inputs\input_for_ANN1.csv`, Writes `Emission\inputs\AM_AADT_{YEAR}.csv`
-
-
-- `ANN_VehSpeed_alone.m` - always called with `iregen = 0`.  reads `Emission\outputs\input_new2.csv`, `Emission\outputs\output_new2.csv`, and `Emission\inputs\input_for_AAN2{YEAR}{POS_OR_NEG}.csv`.  Writes to `Emission\outputs\Avg_speed_{POS_OR_NEG}_}{YEAR}.csv`.
+### `loading.m`
+Called from `ANN_VehSpeed_alone.m`, which feeds it `Emission\inputs\input_for_AAN2{YEAR}{POS_OR_NEG}.csv` as independent variables.
+1. Load `Emission\inputs\gregnet2b`.
+2. Use it to predict on input independent variables.
 
 ### `classification_road.m`
 Reads `Senario_input4.csv` to determine road classification (expressway, major arterial, minor arterial, etc.).
@@ -85,5 +93,3 @@ TEPs-II therefore requires the following file structure as input (if the ANN has
     - `EVE.csv`
     - `mid.csv`
     - `pm.csv`
-
-`Emission\inputs\AM_AADT_{YEAR}.csv` (after `ANN_HTC` writes to it).  Writes `Emission\inputs\input_for_ANN1.csv`, `Emission\inputs\input_for_AAN2{YEAR}{POS_OR_NEG}.csv`, `Emission\inputs\input_for_AAN2{YEAR}{POS_OR_NEG}.csv`.  Calls `make_data_for_ANN_Veh_alone`, `ANN_HTC`, `ANN_VehSpeed_alone`.
