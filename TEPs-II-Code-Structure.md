@@ -55,9 +55,9 @@ Calls `toronto_sim_EED` to generate `Emission\inputs\input_for_AAN2{YEAR}{POS_OR
 2. If retraining:
     1. Using columns in `input_new_AM.csv` as features, `output_new_AM.csv` as targets, perform a train test split and prepare data for ingestion.
     2. Train the ANN.  Save results as `Emission\inputs\gregnet1`.
-    3. Read in `Emission\inputs\input_for_ANN1.csv`, standardize it, and predict AM AADTs.  Write them to `Emission\inputs\AM_AADT_{YEAR}.csv`.
+    3. Read in `Emission\inputs\input_for_ANN1.csv` (from `toronto_sim_EED.m`), standardize it, and predict AM AADTs.  Write them to `Emission\inputs\AM_AADT_{YEAR}.csv`.
 3. If not retraining:
-    1. Read in `Emission\inputs\input_for_ANN1.csv`.
+    1. Read in `Emission\inputs\input_for_ANN1.csv` (from `toronto_sim_EED.m`).
     2. Load `Emission\inputs\gregnet1`, and use it to predict AM AADTs from the input data.  Write them to `Emission\inputs\AM_AADT_{YEAR}.csv`.
 
 ### `ANN_VehSpeed_alone.m`
