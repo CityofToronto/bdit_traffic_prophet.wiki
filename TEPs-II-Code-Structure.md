@@ -18,7 +18,7 @@ All the executable codes are in `codes` folder. When `Calculate Emission` is pus
 4. Read `Emission\inputs\input_for_AAN2{YEAR}{POS_OR_NEG}.csv` (made by `toronto_sim_EED`).
 5. Determine road types and vehicle class ratios (like ratio between cars and trucks) for centreline IDs from `input_for_AAN2{YEAR}{POS_OR_NEG}.csv` using `classification_road`.  This is where `weights_rd_car` gets used.
 6. Read `Emission\outputs\Avg_speed_{POS_OR_NEG}_{YEAR}.csv` (made by `ANN_VehSpeed_alone`).
-7. In a loop with the average speed (not sure what the second column of `Avg_speed_{POS_OR_NEG}_{YEAR}.csv` is), determine the emissions from each gas using the fitted functions from before.
+7. In a loop with the average speed (the second colum of `Avg_speed_{POS_OR_NEG}_{YEAR}.csv` is the AM to daily speed ratio, and isn't used), determine the emissions from each gas using the fitted functions from before.
 8. Use the other columns in `input_for_AAN2{YEAR}{POS_OR_NEG}.csv`, along with the vehicle class ratios, to determine emissions from each type of vehicle for each road and direction.
 9. Save to `Emission\outputs\emission_{POS_OR_NEG}_{YEAR}_{POLLUTION}_{SENARIO}_ANN.csv`.
 
@@ -42,7 +42,7 @@ Calls `toronto_sim_EED` to generate `Emission\inputs\input_for_AAN2{YEAR}{POS_OR
 5. Call `make_data_for_ANN_Veh_alone`.
 6. Call `ANN_HTC`, which writes `Emission\inputs\AM_AADT_{YEAR}.csv`.
 7. Read `Emission\inputs\AM_AADT_{YEAR}.csv` (produced by `ANN_HTC`), and extract AM_AADT.  Write centreline ID, AADT, number of lanes, road VDF, AM_AADT, road type number, residential, population, industrial , government, commercial, employment, speed limit, length (m) to `Emission\inputs\input_for_AAN2{YEAR}{POS_OR_NEG}.csv`.
-8. Call `ANN_VehSpeed_alone`, which writes `Emission\outputs\Avg_speed_{POS_OR_NEG}_}{YEAR}.csv`.
+8. Call `ANN_VehSpeed_alone`, which writes `Emission\outputs\Avg_speed_{POS_OR_NEG}_}{YEAR}.csv`.  Columns are centreline ID, predicted ratio between AM and average speed, and average daily speed.
 
 ### `make_data_for_ANN_Veh_alone.m`
 1. Read `Emission\inputs\emme_200new.csv`, extracting land use data.
@@ -63,12 +63,12 @@ Calls `toronto_sim_EED` to generate `Emission\inputs\input_for_AAN2{YEAR}{POS_OR
 ### `ANN_VehSpeed_alone.m`
 1. Read in `Emission\outputs\input_new2.csv` and `Emission\outputs\output_new2.csv`.  Like for the AM AADT data, combine the two sets and standardize.  These are not used (but still read in) if we're only predicting.
 2. If retraining:
-  1. Using columns in `input_new2.csv` as features, `output_new2.csv` as targets, perform a train test split and prepare data for ingestion.
+  1. Using columns in `input_new2.csv` as features, `output_new2.csv` as targets (both the ratio and average speed are targets, for some reason), perform a train test split and prepare data for ingestion.
   2. Train the ANN.  Save results as `Emission\inputs\gregnet2b`.
-  3. Read in `Emission\inputs\input_for_AAN2{YEAR}{POS_OR_NEG}.csv`, standardize it, and predict daily average speeds.  Write them to `Emission\outputs\Avg_speed_{POS_OR_NEG}_{YEAR}.csv`.
+  3. Read in `Emission\inputs\input_for_AAN2{YEAR}{POS_OR_NEG}.csv`, standardize it, and predict daily average speeds.  Write them to `Emission\outputs\Avg_speed_{POS_OR_NEG}_{YEAR}.csv`.  Columns are centreline ID, predicted ratio between AM and average speed, and average daily speed.
 3. If not retraining:
   1. Read in `Emission\inputs\input_for_AAN2{YEAR}{POS_OR_NEG}.csv`.
-  2. Call `loading.m` to load `Emission\inputs\gregnet2b`, and use it to predict AM AADTs from the input data.  Write them to `Emission\outputs\Avg_speed_{POS_OR_NEG}_{YEAR}.csv`.  Columns are centreline ID and average daily speed.
+  2. Call `loading.m` to load `Emission\inputs\gregnet2b`, and use it to predict AM AADTs from the input data.  Write them to `Emission\outputs\Avg_speed_{POS_OR_NEG}_{YEAR}.csv`.  Columns are centreline ID, predicted ratio between AM and average speed, and average daily speed.
 
 ### `loading.m`
 Called from `ANN_VehSpeed_alone.m`, which feeds it `Emission\inputs\input_for_AAN2{YEAR}{POS_OR_NEG}.csv` as independent variables.
