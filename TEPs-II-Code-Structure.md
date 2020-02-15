@@ -78,7 +78,7 @@ Called from `ANN_VehSpeed_alone.m`, which feeds it `Emission\inputs\input_for_AA
 ### `classification_road.m`
 Reads `Senario_input4.csv` to determine road classification (expressway, major arterial, minor arterial, etc.).
 
-TEPs-II therefore requires the following file structure as input (if the ANN has already been run):
+TEPs-II therefore only requires the following file structure as input (if the ANN has already been run):
 
 - `06-25PMNOxEF_new2.mat`
 - `06-25GHGEF_new2.mat`
@@ -93,3 +93,9 @@ TEPs-II therefore requires the following file structure as input (if the ANN has
     - `EVE.csv`
     - `mid.csv`
     - `pm.csv`
+    - `input_new_AM.csv`
+    - `output_new_AM.csv`
+    - `gregnet1`
+    - `gregnet2b`
+
+If the ANN has not been run I think we need the same file structure, just without `gregnet` weight files.  TEPs-II is hardcoded to use pre-trained weights, however.
