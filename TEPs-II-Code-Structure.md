@@ -63,12 +63,12 @@ Calls `toronto_sim_EED` to generate `Emission\inputs\input_for_AAN2{YEAR}{POS_OR
 ### `ANN_VehSpeed_alone.m`
 1. Read in `Emission\outputs\input_new2.csv` and `Emission\outputs\output_new2.csv`.  Like for the AM AADT data, combine the two sets and standardize.  These are not used (but still read in) if we're only predicting.
 2. If retraining:
-  1. Using columns in `input_new2.csv` as features, `output_new2.csv` as targets (both the ratio and average speed are targets, for some reason), perform a train test split and prepare data for ingestion.
-  2. Train the ANN.  Save results as `Emission\inputs\gregnet2b`.
-  3. Read in `Emission\inputs\input_for_AAN2{YEAR}{POS_OR_NEG}.csv`, standardize it, and predict daily average speeds.  Write them to `Emission\outputs\Avg_speed_{POS_OR_NEG}_{YEAR}.csv`.  Columns are centreline ID, predicted ratio between AM and average speed, and average daily speed.
+    1. Using columns in `input_new2.csv` as features, `output_new2.csv` as targets (both the ratio and average speed are targets, for some reason), perform a train test split and prepare data for ingestion.
+    2. Train the ANN.  Save results as `Emission\inputs\gregnet2b`.
+    3. Read in `Emission\inputs\input_for_AAN2{YEAR}{POS_OR_NEG}.csv`, standardize it, and predict daily average speeds.  Write them to `Emission\outputs\Avg_speed_{POS_OR_NEG}_{YEAR}.csv`.  Columns are centreline ID, predicted ratio between AM and average speed, and average daily speed.
 3. If not retraining:
-  1. Read in `Emission\inputs\input_for_AAN2{YEAR}{POS_OR_NEG}.csv`.
-  2. Call `loading.m` to load `Emission\inputs\gregnet2b`, and use it to predict AM AADTs from the input data.  Write them to `Emission\outputs\Avg_speed_{POS_OR_NEG}_{YEAR}.csv`.  Columns are centreline ID, predicted ratio between AM and average speed, and average daily speed.
+    1. Read in `Emission\inputs\input_for_AAN2{YEAR}{POS_OR_NEG}.csv`.
+    2. Call `loading.m` to load `Emission\inputs\gregnet2b`, and use it to predict AM AADTs from the input data.  Write them to `Emission\outputs\Avg_speed_{POS_OR_NEG}_{YEAR}.csv`.  Columns are centreline ID, predicted ratio between AM and average speed, and average daily speed.
 
 ### `loading.m`
 Called from `ANN_VehSpeed_alone.m`, which feeds it `Emission\inputs\input_for_AAN2{YEAR}{POS_OR_NEG}.csv` as independent variables.
